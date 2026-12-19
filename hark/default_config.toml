@@ -1,0 +1,45 @@
+# Hark settings. After editing, choose "Reload settings" in the menu bar.
+# (Changing the speech model or the keys needs a restart.)
+
+[keys]
+# right_option, right_command, right_control, right_shift, fn
+dictate = "right_option"
+command = "right_command"
+
+[speech]
+# Downloaded once from Hugging Face, then offline.
+# Smaller and faster: "mlx-community/whisper-small-mlx"
+model = "mlx-community/whisper-large-v3-turbo"
+language = "en"          # "" = auto-detect, "zh" = Chinese
+max_seconds = 300
+
+[output]
+trailing_space = true    # so back-to-back dictations don't run together
+
+[llm]
+# Optional AI cleanup. If nothing answers at this URL, the built-in rules are used.
+enabled = true
+url = "http://localhost:11434/v1"   # Ollama. Any OpenAI-compatible URL works.
+model = "gemma3:4b"
+api_key_env = ""         # NAME of an environment variable, never the key itself
+timeout = 8
+
+[dictionary]
+# Names and jargon the speech model should expect.
+words = ["Kenney", "Cogni", "Osho", "Georgia Tech", "HackGT", "FastAPI", "PostgreSQL"]
+
+[dictionary.replace]
+# what it hears = what you want
+"post gress" = "Postgres"
+"git hub" = "GitHub"
+
+[snippets]
+# Say ONLY the trigger and the whole text is pasted.
+"my github" = "https://github.com/KCMake"
+
+[styles]
+# App bundle ID = tone hint for the AI cleanup.
+"com.apple.mail" = "professional email"
+"com.apple.MobileSMS" = "casual text message"
+"com.hnc.Discord" = "casual chat message"
+"com.tinyspeck.slackmacgap" = "friendly work chat"
